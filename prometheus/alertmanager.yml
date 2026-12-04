@@ -1,0 +1,7 @@
+route:
+  receiver: 'ai-remediator'
+receivers:
+  - name: 'ai-remediator'
+    webhook_configs:
+      - url: 'http://ai-remediator:8080/webhook'
+        send_resolved: false

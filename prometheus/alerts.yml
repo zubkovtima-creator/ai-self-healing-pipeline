@@ -1,0 +1,10 @@
+groups:
+  - name: demo-alerts
+    rules:
+      - alert: ServiceDown
+        expr: up{job="demo-app"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Demo App is down"
