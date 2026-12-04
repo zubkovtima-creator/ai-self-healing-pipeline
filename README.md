@@ -53,21 +53,18 @@ bash
 docker compose logs -f ai-remediator
 
 📸 Скриншоты работы
-1. Все сервисы запущены:
-https://images/services-up.png
 
-2. AI-агент обрабатывает инцидент:
-https://images/ai-remediation-logs.png
+**1. Все сервисы запущены:**
+![Services Up](images/services-up.png)
+
+**2. AI-агент обрабатывает инцидент:**
+![AI Remediation Logs](images/ai-remediation-logs.png)
 
 В логах видна цепочка:
-
-Received alert — получен алерт от Alertmanager.
-
-Processing alert: ServiceDown — распознан тип проблемы.
-
-AI Decision — агент принял решение о перезапуске (restart_pod).
-
-Sending to Telegram — сформирован отчет.
+* `Received alert` — получен алерт от Alertmanager.
+* `Processing alert: ServiceDown` — распознан тип проблемы.
+* `AI Decision` — агент принял решение о перезапуске (`restart_pod`).
+* `Sending to Telegram` — сформирован отчет.
 
 🛠 Технологический стек
 
