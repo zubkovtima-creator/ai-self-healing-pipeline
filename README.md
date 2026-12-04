@@ -52,21 +52,20 @@ docker kill ai-self-healing-pipeline-demo-app-1
 bash
 docker compose logs -f ai-remediator
 
-### 📸 Скриншоты работы
+## 📸 Демонстрация работы (Self-Healing)
 
-**1. Все сервисы запущены:**
-
+**1. Все сервисы успешно запущены:**
 ![Services Up](images/services-up.png)
 
-**2. AI-агент обрабатывает инцидент:**
+**2. AI-агент автоматически перезапускает упавший контейнер:**
+![AI Self-Healing Logs](images/self-healing-success.png)
 
-![AI Remediation Logs](images/ai-remediation-logs.png)
-
-В логах видна цепочка:
+В логах видна полная цепочка:
 * `Received alert` — получен алерт от Alertmanager.
-* `Processing alert: ServiceDown` — распознан тип проблемы.
-* `AI Decision` — агент принял решение о перезапуске (`restart_pod`).
-* `Sending to Telegram` — сформирован отчет.
+* `AI Decision: {'action': 'restart_container'...}` — агент принял решение о перезапуске.
+* `Restarting container...` — агент **реально** начал перезапуск.
+* `Container ... restarted successfully.` — контейнер ожил.
+* `Sending to Telegram...` — сформирован отчет.
 
 🛠 Технологический стек
 
