@@ -52,12 +52,14 @@ docker kill ai-self-healing-pipeline-demo-app-1
 bash
 docker compose logs -f ai-remediator
 
-📸 Скриншоты работы
+### 📸 Скриншоты работы
 
 **1. Все сервисы запущены:**
+
 ![Services Up](images/services-up.png)
 
 **2. AI-агент обрабатывает инцидент:**
+
 ![AI Remediation Logs](images/ai-remediation-logs.png)
 
 В логах видна цепочка:
