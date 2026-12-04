@@ -26,3 +26,8 @@ services:
     build: ./src/ai-remediator
     ports:
       - "8080:8080"
+
+  volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # <-- Добавили монтирование сокета
+  environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock    # <-- Добавили переменную окружения
